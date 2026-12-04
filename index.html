@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#60249A">
+  <meta name="description" content="A static UPI checkout interface demonstration. No payment is processed.">
+  <title>Payment | Demo Checkout</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="checkout-shell">
+    <header class="page-header">
+      <p class="demo-banner">DEMO ONLY · NO PAYMENT WILL BE PROCESSED</p>
+      <h1>Payment</h1>
+      <p class="merchant-name" id="merchant-name"></p>
+      <p class="configuration-error" id="configuration-error" role="alert" hidden></p>
+    </header>
+
+    <section class="qr-intro" aria-labelledby="qr-title">
+      <div class="qr-copy">
+        <p class="eyebrow">SECURE CHECKOUT DEMO</p>
+        <h2 id="qr-title">Scan to preview</h2>
+        <p>This sample QR is decorative and cannot make a payment.</p>
+        <p class="amount" id="payment-amount"></p>
+      </div>
+      <img class="main-qr" src="assets/demo-qr.png" alt="Decorative demo QR code. Not a payment code.">
+    </section>
+
+    <section class="wallet-options" aria-label="Payment app options">
+      <button class="wallet-row" type="button" data-wallet="Google Pay">
+        <img src="assets/googlepay.svg" alt="" class="wallet-icon">
+        <span>Google Pay</span>
+        <span class="tap-mark" aria-hidden="true">↗</span>
+      </button>
+      <button class="wallet-row" type="button" data-wallet="PhonePe">
+        <img src="assets/phonepe.svg" alt="" class="wallet-icon">
+        <span>PhonePe</span>
+        <span class="tap-mark" aria-hidden="true">↗</span>
+      </button>
+    </section>
+
+    <section class="manual-section" aria-labelledby="manual-title">
+      <h2 id="manual-title">Manual transfer</h2>
+      <div class="manual-card">
+        <p class="step-title">1. Copy the below given UPI.</p>
+        <div class="upi-copy-row">
+          <span class="upi-value" id="upi-value"></span>
+          <button class="button button-copy" type="button" data-copy-button>Copy</button>
+        </div>
+
+        <p class="step-title step-two">2. Select the app to do payment.</p>
+        <div class="app-choices">
+          <button class="app-choice" type="button" data-payment-app="Paytm" aria-label="Choose Paytm demo">
+            <img src="assets/paytm.svg" alt="Paytm">
+          </button>
+          <button class="app-choice" type="button" data-payment-app="PhonePe" aria-label="Choose PhonePe demo">
+            <img src="assets/phonepe.svg" alt="PhonePe">
+          </button>
+        </div>
+
+        <form class="utr-form" data-utr-form novalidate>
+          <label class="step-title utr-step" for="main-utr">3. Enter your 12-digit reference number (UTR).</label>
+          <div class="utr-field">
+            <span class="utr-prefix">UTR</span>
+            <input id="main-utr" data-utr-input type="text" inputmode="numeric" autocomplete="off"
+              maxlength="12" pattern="[0-9]{12}" placeholder="Please Input 12 digit UTR"
+              aria-describedby="main-utr-error">
+          </div>
+          <p class="field-error" id="main-utr-error" data-utr-error aria-live="polite"></p>
+          <p class="tip-text" id="instruction-text"></p>
+          <button class="button button-submit" type="submit" data-submit-button disabled>Submit</button>
+          <p class="submit-message" data-submit-message aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <footer class="safety-card">
+      <h2>Don’t worry. Your demo is safe!</h2>
+      <p><span class="safety-check" aria-hidden="true">✓</span> Sample interface · No money moves</p>
+    </footer>
+    <p class="page-disclaimer">For demonstration purposes only. Do not enter a real transaction reference.</p>
+
+    <details class="settings-panel">
+      <summary>Manage demo settings</summary>
+      <p class="settings-notice">
+        Changes are stored only in this browser. Settings are visible to site visitors, and a valid UPI ID may open a payment app.
+        Use only authorized merchant details; this demo does not process or verify payments.
+      </p>
+      <form class="settings-form" data-settings-form>
+        <label for="settings-merchant">Merchant name</label>
+        <input id="settings-merchant" name="merchantName" type="text" maxlength="120" required>
+        <label for="settings-upi">UPI ID</label>
+        <input id="settings-upi" name="upiId" type="text" maxlength="120" autocomplete="off" required>
+        <label for="settings-amount">Amount</label>
+        <input id="settings-amount" name="amount" type="number" min="0" max="10000000" step="0.01" required>
+        <label for="settings-currency">Currency code</label>
+        <input id="settings-currency" name="currency" type="text" minlength="3" maxlength="3"
+          pattern="[A-Za-z]{3}" value="INR" required>
+        <div class="settings-actions">
+          <button class="button button-submit" type="submit">Save in this browser</button>
+          <button class="button button-reset" type="button" data-reset-settings>Restore bundled defaults</button>
+        </div>
+        <p class="settings-message" data-settings-message aria-live="polite"></p>
+      </form>
+    </details>
+  </main>
+
+  <div class="overlay" data-overlay hidden></div>
+  <section class="payment-sheet" data-payment-sheet role="dialog" aria-modal="true"
+    aria-labelledby="sheet-title" aria-hidden="true" inert>
+    <button class="icon-close" type="button" data-close-payment aria-label="Close payment demo">×</button>
+    <div class="sheet-content">
+      <h2 id="sheet-title">Use Mobile Scan code to pay</h2>
+      <p class="sheet-demo-note">DEMO QR · NOT A REAL PAYMENT CODE</p>
+      <img class="sheet-qr" src="assets/demo-qr.png" alt="Decorative demo QR code. Not a payment code.">
+      <p class="countdown" data-countdown aria-live="polite">01:00</p>
+      <form class="utr-form sheet-form" data-utr-form novalidate>
+        <div class="utr-field">
+          <label class="utr-prefix" for="sheet-utr">UTR</label>
+          <input id="sheet-utr" data-utr-input type="text" inputmode="numeric" autocomplete="off"
+            maxlength="12" pattern="[0-9]{12}" placeholder="Please Input 12 digit UTR"
+            aria-describedby="sheet-utr-error">
+        </div>
+        <p class="field-error" id="sheet-utr-error" data-utr-error aria-live="polite"></p>
+        <p class="sheet-instructions" id="popup-instructions"></p>
+        <button class="help-link" type="button" data-open-help>How to find UTR?</button>
+        <button class="button button-submit" type="submit" data-submit-button disabled>Submit</button>
+        <p class="submit-message" data-submit-message aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="help-overlay" data-help-overlay hidden>
+    <div class="help-dialog" role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <h2 id="help-title">How to find your UTR</h2>
+      <p>Open your payment app’s transaction history and select the relevant transaction. Its details may show a UTR, reference number, or transaction ID. This is a demo only—please don’t enter a real reference here.</p>
+      <button class="button button-submit" type="button" data-close-help>Close</button>
+    </div>
+  </section>
+  <div class="toast" data-toast role="status" aria-live="polite"></div>
+  <script src="vendor/sql.js/sql-wasm.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

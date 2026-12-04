@@ -1,0 +1,14 @@
+{
+  "name": "upi-checkout-demo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A static UPI checkout UI demo powered by SQL.js in the browser.",
+  "main": "scripts/create-database.js",
+  "scripts": {
+    "build:database": "node scripts/create-database.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "sql.js": "^1.13.0"
+  }
+}
